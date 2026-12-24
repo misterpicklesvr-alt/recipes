@@ -1,0 +1,4 @@
+name: DuskRecipes
+version: '1.0'
+main: me.dusk.DuskRecipes
+api-version: '1.21.11'
