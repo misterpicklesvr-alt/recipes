@@ -11,7 +11,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class DuskRecipes extends JavaPlugin {
     @Override
     public void onEnable() {
-        column("breeze_rod", Material.BREEZE_ROD, Material.FEATHER);
+        column("breeze_rod", Material.BREEZE_ROD, Material.LAPIS_LAZULI);
         column("blaze_rod", Material.BLAZE_ROD, Material.GOLD_NUGGET);
 
         ShapelessRecipe wart = new ShapelessRecipe(
@@ -20,13 +20,18 @@ public class DuskRecipes extends JavaPlugin {
         wart.addIngredient(Material.REDSTONE);
         Bukkit.addRecipe(wart);
 
-        shapeless("golden_apple", new ItemStack(Material.GOLDEN_APPLE),
-                Material.APPLE, Material.GOLD_INGOT, Material.GOLD_INGOT);
+        ShapedRecipe apple = new ShapedRecipe(
+                new NamespacedKey(this, "golden_apple"), new ItemStack(Material.GOLDEN_APPLE));
+        apple.shape("AG");
+        apple.setIngredient('A', Material.APPLE);
+        apple.setIngredient('G', Material.GOLD_INGOT);
+        Bukkit.addRecipe(apple);
         shapeless("cobweb", new ItemStack(Material.COBWEB), Material.STRING);
 
         ShapedRecipe anvil = new ShapedRecipe(new NamespacedKey(this, "anvil"), new ItemStack(Material.ANVIL));
-        anvil.shape("III", " I ");
+        anvil.shape("III", " N ", "III");
         anvil.setIngredient('I', Material.IRON_INGOT);
+        anvil.setIngredient('N', Material.IRON_NUGGET);
         Bukkit.addRecipe(anvil);
 
         ShapedRecipe shulker = new ShapedRecipe(
@@ -51,9 +56,9 @@ public class DuskRecipes extends JavaPlugin {
         Bukkit.addRecipe(r);
     }
 
-    // item on top, stick in the middle, item on the bottom = 2 rods
+    // item on top, stick in the middle, item on the bottom = 1 rod
     private void column(String name, Material result, Material ends) {
-        ShapedRecipe r = new ShapedRecipe(new NamespacedKey(this, name), new ItemStack(result, 2));
+        ShapedRecipe r = new ShapedRecipe(new NamespacedKey(this, name), new ItemStack(result, 1));
         r.shape("E", "S", "E");
         r.setIngredient('E', ends);
         r.setIngredient('S', Material.STICK);
