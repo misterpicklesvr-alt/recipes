@@ -29,7 +29,7 @@ public class DuskRecipes extends JavaPlugin {
         shapeless("cobweb", new ItemStack(Material.COBWEB), Material.STRING);
 
         ShapedRecipe anvil = new ShapedRecipe(new NamespacedKey(this, "anvil"), new ItemStack(Material.ANVIL));
-        anvil.shape("III", " N ", "III");
+        anvil.shape("III", " N ", "NNN");
         anvil.setIngredient('I', Material.IRON_INGOT);
         anvil.setIngredient('N', Material.IRON_NUGGET);
         Bukkit.addRecipe(anvil);
